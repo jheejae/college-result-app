@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>대입 결과 입력 웹앱</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-row label {
+      min-width: 70px;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    .btn-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background-color: #1976d2;
+      color: #fff;
+    }
+
+    button.secondary {
+      background-color: #e0e0e0;
+    }
+
+    #resultOutput {
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>학생 대입 결과 입력</h1>
+
+  <!-- 기본 정보 카드 -->
+  <div class="card">
+    <h2 style="font-size:1.1rem;">학생 기본 정보</h2>
+    <div class="form-row">
+      <label for="studentId">학번</label>
+      <input type="text" id="studentId" placeholder="예) 31001" />
+    </div>
+    <div class="form-row">
+      <label for="studentName">성명</label>
+      <input type="text" id="studentName" placeholder="예) 홍길동" />
+    </div>
+  </div>
+
+  <!-- 대학별 결과 카드 -->
+  <div class="card">
+    <h2 style="font-size:1.1rem;">대학별 합격 결과 (최대 6개)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4rem;">번호</th>
+          <th>대학명</th>
+          <th>학과명</th>
+          <th style="width:6rem;">결과</th>
+          <th style="width:6rem;">예비번호</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 1~6번 대학 고정 -->
+        <!-- 각 줄의 id는 univ[1~6]_* 형태로 사용 -->
+        <!-- 1번 -->
+        <tr>
+          <td>1</td>
+          <td><input type="text" id="univ1_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ1_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ1_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ1_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+        <!-- 2번 -->
+        <tr>
+          <td>2</td>
+          <td><input type="text" id="univ2_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ2_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ2_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ2_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+        <!-- 3번 -->
+        <tr>
+          <td>3</td>
+          <td><input type="text" id="univ3_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ3_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ3_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ3_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+        <!-- 4번 -->
+        <tr>
+          <td>4</td>
+          <td><input type="text" id="univ4_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ4_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ4_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ4_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+        <!-- 5번 -->
+        <tr>
+          <td>5</td>
+          <td><input type="text" id="univ5_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ5_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ5_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ5_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+        <!-- 6번 -->
+        <tr>
+          <td>6</td>
+          <td><input type="text" id="univ6_name" placeholder="대학명" /></td>
+          <td><input type="text" id="univ6_major" placeholder="학과명" /></td>
+          <td>
+            <select id="univ6_result" class="result-select">
+              <option value="">선택</option>
+              <option value="합격">합격</option>
+              <option value="불합격">불합격</option>
+              <option value="예비합격">예비</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="univ6_wait" min="1" placeholder="번호"
+                   class="wait-input" disabled />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="btn-row">
+      <button type="button" class="primary" id="btnSubmit">결과 정리</button>
+      <button type="button" class="secondary" id="btnReset">전체 초기화</button>
+    </div>
+  </div>
+
+  <!-- 결과 출력 카드 -->
+  <div class="card">
+    <h2 style="font-size:1.1rem;">입력 내용 확인</h2>
+    <div id="resultOutput">아직 입력된 내용이 없습니다.</div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const MAX_UNIV = 6;
+
+      // 결과 선택에 따라 예비번호 입력창 활성/비활성
+      function setupResultSelects() {
+        const selects = document.querySelectorAll(".result-select");
+        selects.forEach((sel) => {
+          sel.addEventListener("change", function () {
+            const id = this.id; // 예: univ1_result
+            const idx = id.replace("univ", "").replace("_result", "");
+            const waitInput = document.getElementById(`univ${idx}_wait`);
+            if (this.value === "예비합격") {
+              waitInput.disabled = false;
+            } else {
+              waitInput.value = "";
+              waitInput.disabled = true;
+            }
+          });
+        });
+      }
+
+      // 결과 정리 버튼 클릭
+      function setupSubmit() {
+        const btn = document.getElementById("btnSubmit");
+        const output = document.getElementById("resultOutput");
+
+        btn.addEventListener("click", function () {
+          const studentId = document.getElementById("studentId").value.trim();
+          const studentName = document.getElementById("studentName").value.trim();
+
+          const results = [];
+
+          for (let i = 1; i <= MAX_UNIV; i++) {
+            const name = document.getElementById(`univ${i}_name`).value.trim();
+            const major = document.getElementById(`univ${i}_major`).value.trim();
+            const result = document.getElementById(`univ${i}_result`).value;
+            const wait = document.getElementById(`univ${i}_wait`).value.trim();
+
+            if (!name && !major && !result) {
+              // 완전히 비어 있으면 건너뜀
+              continue;
+            }
+
+            results.push({
+              index: i,
+              university: name || "-",
+              major: major || "-",
+              result: result || "-",
+              waitNo: wait || "-"
+            });
+          }
+
+          if (!studentId || !studentName) {
+            alert("학번과 성명을 입력해 주세요.");
+            return;
+          }
+
+          if (results.length === 0) {
+            alert("대학 정보가 한 곳도 입력되지 않았습니다.");
+            return;
+          }
+
+          // 화면에 보기 좋게 출력
+          let text = "";
+          text += `학번: ${studentId}\n`;
+          text += `성명: ${studentName}\n`;
+          text += `--------------------------------------\n`;
+
+          results.forEach((r) => {
+            text += `[${r.index}번]\n`;
+            text += `  대학명 : ${r.university}\n`;
+            text += `  학과명 : ${r.major}\n`;
+            text += `  결과   : ${r.result}\n`;
+            text += `  예비번호 : ${r.waitNo}\n`;
+            text += `--------------------------------------\n`;
+          });
+
+          output.textContent = text;
+
+          // 개발용 콘솔 출력(원하면 나중에 AJAX로 서버 전송 가능)
+          console.log({
+            studentId,
+            studentName,
+            results
+          });
+        });
+      }
+
+      // 초기화 버튼
+      function setupReset() {
+        const btn = document.getElementById("btnReset");
+        const output = document.getElementById("resultOutput");
+        btn.addEventListener("click", function () {
+          document.getElementById("studentId").value = "";
+          document.getElementById("studentName").value = "";
+
+          for (let i = 1; i <= MAX_UNIV; i++) {
+            document.getElementById(`univ${i}_name`).value = "";
+            document.getElementById(`univ${i}_major`).value = "";
+            document.getElementById(`univ${i}_result`).value = "";
+            const wait = document.getElementById(`univ${i}_wait`);
+            wait.value = "";
+            wait.disabled = true;
+          }
+
+          output.textContent = "아직 입력된 내용이 없습니다.";
+        });
+      }
+
+      setupResultSelects();
+      setupSubmit();
+      setupReset();
+    });
+  </script>
+</body>
+</html>
